@@ -10,7 +10,7 @@ If you are coming from Subversion, the most important differences are:
 
 ## Setup
 
-* Set your name:  `git config --global user.name  "Barry Smith"`
+* Set your name:  `git config --global user.name  "Bobby Tables"`
 * Set your email: `git config --global user.email "me@example.com"`
 * Do not push local branches nonexistent on upstream by default: `git config --global push.default simple`
     (older versions of git require `git config --global push.default tracking`)
