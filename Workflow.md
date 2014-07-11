@@ -1,6 +1,12 @@
 # ACME Workflow
 
 ACME development workflow uses Git with topic branches and pull requests.
+If you are coming from Subversion, the most important differences are:
+
+* *Git is distributed*: All repositories are equivalent up to conventions.
+  Committing is a local operation and exchanged via explicit push and pull commands.
+* *Complete DAG history*: The history is a directed acyclic graph (DAG).
+  No information is lost in merges and the tooling offers advanced query and manipulation.
 
 ## Setup
 
@@ -24,7 +30,7 @@ After cloning the repository, the typical workflow is to start a new branch from
 
     $ git checkout -b yourname/short-description-of-feature master
 
-Develop in your branch and commit in logical, reviewable units with good commit messages.
+Develop in your branch, test locally, and commit in logical, reviewable units with good commit messages.
 When you believe your branch to be complete and tested, push your new branch
 
     $ git push -u origin yourname/short-description-of-feature
@@ -159,3 +165,6 @@ If you don't know what to write, perhaps the merge should not take place.
 
 # External Resources
 
+* [Manual and cheat sheets](http://git-scm.com/documentation) - official documentation
+* [Collection of tutorials](http://git-scm.com/documentation/external-links)
+* [Git for Computer Scientists](http://eagain.net/articles/git-for-computer-scientists/) - graphical intro to Git data model
