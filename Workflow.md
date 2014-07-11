@@ -13,7 +13,7 @@ If you are coming from Subversion, the most important differences are:
 * Set your name:  `git config --global user.name  "Bobby Tables"`
 * Set your email: `git config --global user.email "me@example.com"`
 * Do not push local branches nonexistent on upstream by default: `git config --global push.default simple`
-    (older versions of git require `git config --global push.default tracking`)
+    (older versions of git require `git config --global push.default nothing`)
 * Download and source [git-prompt](https://raw.github.com/git/git/master/contrib/completion/git-prompt.sh) to add branch information to your bash prompt (optional)
 * Download and source [git-completion.bash](https://raw.github.com/git/git/master/contrib/completion/git-completion.bash) to enable tab completion of git commands (optional)
 
