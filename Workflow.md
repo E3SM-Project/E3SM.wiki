@@ -43,6 +43,8 @@ _Depends on workflow details to be determined_
 ## Integrators
 _Need to determine which integration branches to have_
 
+![Simplified gitworkflows(7)](59a2.org/files/simplified-gitworkflows7.svn)
+
 Every branch has a purpose. Merging into branch `branch-A` is a declaration that the purpose of `branch-A` is better served by including those commits that were in `branch-B`. This is achieved with the command
 
     (branch-A) $ git merge branch-B
