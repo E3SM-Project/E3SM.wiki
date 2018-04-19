@@ -1,6 +1,6 @@
-# ACME Workflow
+# E3SM Workflow
 
-ACME development workflow uses Git with topic branches and pull requests.
+E3SM development workflow uses Git with topic branches and pull requests.
 If you are coming from Subversion, the most important differences are:
 
 * *Git is distributed*: All repositories are equivalent up to conventions.
@@ -35,7 +35,7 @@ When you believe your branch to be complete and tested, push your new branch
 
     $ git push -u origin yourname/short-description-of-feature
 
-and create a pull request to a suitable integration branch (e.g., 'atm/master') [github repository](https://github.com/ACME-Climate/ACME).
+and create a pull request to a suitable integration branch (e.g., 'atm/master') [github repository](https://github.com/E3SM-Project/E3SM).
 
 ### Choosing an integration branch
 _Depends on workflow details to be determined_
@@ -62,9 +62,9 @@ For further philosophy on merges, see
 
 Two people occasionally attempt to merge at about the same time, in which someone will lose the race.  It usually goes like this: you checkout 'next', pull to make sure you have everything from upstream (you didn't forget this, right?), merge 'my/topic-branch', test, and attempt to push, getting an error like:
 
-    To git@github.com/ACME-Climate/ACME
+    To git@github.com/E3SM-Project/E3SM
      ! [rejected]        next -> next (fetch first)
-    error: failed to push some refs to 'git@github.com/ACME-Climate/ACME'
+    error: failed to push some refs to 'git@github.com/E3SM-Project/E3SM'
     hint: Updates were rejected because the remote contains work that you do
     hint: not have locally. This is usually caused by another repository pushing
     hint: to the same ref. You may want to first merge the remote changes (e.g.,
