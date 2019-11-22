@@ -239,3 +239,6 @@ For OpenMP porting, I recommend not bothering with optimizing data movement up f
 
 To get a full traceback in XL, you'll need to specify `-g -qtbtable=full`. It actually does an admirable job doing a full traceback.
 
+Also, the XL compiler does not recognize `simd` as a useful clause in OpenMP Offload. So just use `!$omp target teams distribute parallel for collapse(N) private(...)` to replace `!$acc parallel loop collapse(N) private(...)`
+
+
