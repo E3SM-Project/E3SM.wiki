@@ -95,7 +95,7 @@ To get rid of these array descriptor copies, you have to pass the pointers throu
 
 As an example of a simple code that does this, see [Pool Alligator](https://github.com/mrnorman/gator)
 
-
+**PGI**: Note that PGI can enable this by default with `-ta=nvidia,managed`, and it will turn on its own pool allocator. But if you want to use another compiler, at the moment, you'll need to use a custom C++ implementation with Fortran bindings.
 
 
 
