@@ -39,11 +39,11 @@ and create a pull request to a suitable integration branch (e.g., 'master') [git
 
 ## Integrators
 
+E3SM uses gitworkflows as described here:  https://git-scm.com/docs/gitworkflows  but without the "seen" branch.
+
 Integration into master or maint branches is done by designated E3SM staff and follows the guide at https://acme-climate.atlassian.net/wiki/spaces/ED/pages/3245434/Integrator+Guide
 
 But developers may want to integrate feature branches to each other and should follow this guide.
-
-![Simplified gitworkflows(7)](http://59a2.org/files/simplified-gitworkflows7.png)
 
 Every branch has a purpose. Merging into branch `branch-A` is a declaration that the purpose of `branch-A` is better served by including those commits that were in `branch-B`. This is achieved with the command
 
