@@ -38,7 +38,10 @@ When you believe your branch to be complete and tested, push your new branch
 and create a pull request to a suitable integration branch (e.g., 'master') [github repository](https://github.com/E3SM-Project/E3SM).
 
 ## Integrators
-_Need to determine which integration branches to have_
+
+Integration into master or maint branches is done by designated E3SM staff and follows the guide at https://acme-climate.atlassian.net/wiki/spaces/ED/pages/3245434/Integrator+Guide
+
+But developers may want to integrate feature branches to each other and should follow this guide.
 
 ![Simplified gitworkflows(7)](http://59a2.org/files/simplified-gitworkflows7.png)
 
@@ -46,7 +49,7 @@ Every branch has a purpose. Merging into branch `branch-A` is a declaration that
 
     (branch-A) $ git merge branch-B
 
-Topic branches do not normally contain merge commits, but it is acceptable to merge from `master` or from other topic branches if your topic depends on a feature or bug fix introduced there. When making such a merge, use the commit message to state the reason for the merge. Never merge `next` into your branch.
+Topic branches do not normally contain merge commits, but it is acceptable to merge from `master` or from other topic branches **if your topic depends on a feature or bug fix introduced there**. When making such a merge, use the commit message to state the reason for the merge. Never merge `next` into your branch.  Never merge master just to "keep up" or make the PR easier.
 
 For further philosophy on merges, see
 
@@ -55,39 +58,9 @@ For further philosophy on merges, see
 * [Linus Torvalds: Merges from upstream](http://yarchive.net/comp/linux/git_merges_from_upstream.html)
 * [petsc-dev mailing list](http://lists.mcs.anl.gov/pipermail/petsc-dev/2013-March/011728.html)
 
-### Racy integration
-
-Two people occasionally attempt to merge at about the same time, in which someone will lose the race.  It usually goes like this: you checkout 'next', pull to make sure you have everything from upstream (you didn't forget this, right?), merge 'my/topic-branch', test, and attempt to push, getting an error like:
-
-    To git@github.com/E3SM-Project/E3SM
-     ! [rejected]        next -> next (fetch first)
-    error: failed to push some refs to 'git@github.com/E3SM-Project/E3SM'
-    hint: Updates were rejected because the remote contains work that you do
-    hint: not have locally. This is usually caused by another repository pushing
-    hint: to the same ref. You may want to first merge the remote changes (e.g.,
-    hint: 'git pull') before pushing again.
-    hint: See the 'Note about fast-forwards' in 'git push --help' for details.
-
-**Do NOT perform a non-fast-forward pull on an integration branch.**  (Doing so creates messy history that [does not summarize nicely](http://git-blame.blogspot.com/2013/09/fun-with-first-parent-history.html) with `git log --first-parent`.)  Instead, you have two choices.  The cleanest is to gracefully lose the race and merge again.
-
-    $ git reset --hard origin/next
-    $ git merge my/topic-branch
-    ... build and test ...
-    $ git push
-
-This produces clean history with no evidence that you encountered a race and had to try again.  If your merge had significant conflicts or if the testing you just did was especially onerous, you can switch hats and merge the result:
-
-    $ git reset --hard origin/next
-    $ git merge ORIG_HEAD
-      # edit commit message to state which branch was actually merged
-      # due to losing a race to the integration branch.
-    ... build and test ...
-    $ git push
-
-This keeps both merge commits (which is a record that there was a race, or just clutter) but `git log --first-parent` still produces an accurate and concise summary.
 
 
-## Day to day
+## Day to day git use
 ### Inspecting history
 *   Show logs: `git log`
 *   Show logs for file or folder: `git log file`
@@ -112,7 +85,7 @@ This keeps both merge commits (which is a record that there was a race, or just 
      - Find the branch containing that commit: `git branch --contains COMMIT` (usually one topic branch, plus `next`)
      - Fix bug: `git checkout topic-branch-name`, fix bug, `git commit`, and merge to `next`, etc.
 
-### Miscellaneous
+### Miscellaneous git
 
 *   Discard changes to a file which are not yet committed: `git checkout path/to/file`
 *   Discard all changes to the current working tree: `git checkout -f`
