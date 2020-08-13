@@ -1,4 +1,4 @@
-# E3SM Workflow
+# E3SM Development Workflow
 
 E3SM development workflow uses Git with topic branches and pull requests.
 If you are coming from Subversion, the most important differences are:
@@ -6,7 +6,7 @@ If you are coming from Subversion, the most important differences are:
 * *Git is distributed*: All repositories are equivalent up to conventions.
   Committing is a local operation and exchanged via explicit push and pull commands.
 * *Complete DAG history*: The history is a directed acyclic graph (DAG).
-  No information is lost in merges and the tooling offers advanced query and manipulation.
+  No information is lost in merges and the tooling offers advanced query and manipulation.  Git commands are basically commands for manipulating the DAG.
 
 ## Setup
 
@@ -25,20 +25,17 @@ If Alice adds additional features to her branch, you can obtain them by running 
 
 ## Developers
 
-Developers work in topic branches and issue pull requests to an appropriate integration branch.
+Developers work in topic branches and issue pull requests to an appropriate integration branch (master or a maint branch).
 After cloning the repository, the typical workflow is to start a new branch from 'master' (or a component integration branch, such as 'atm/master'):
 
-    $ git checkout -b yourname/short-description-of-feature master
+    $ git checkout -b yourgitusername/area-of-E3SM/short-description-of-feature master
 
 Develop in your branch, test locally, and commit in logical, reviewable units with good commit messages.
 When you believe your branch to be complete and tested, push your new branch
 
     $ git push -u origin yourname/short-description-of-feature
 
-and create a pull request to a suitable integration branch (e.g., 'atm/master') [github repository](https://github.com/E3SM-Project/E3SM).
-
-### Choosing an integration branch
-_Depends on workflow details to be determined_
+and create a pull request to a suitable integration branch (e.g., 'master') [github repository](https://github.com/E3SM-Project/E3SM).
 
 ## Integrators
 _Need to determine which integration branches to have_
