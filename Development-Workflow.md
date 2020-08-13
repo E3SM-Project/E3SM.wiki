@@ -17,11 +17,22 @@ If you are coming from Subversion, the most important differences are:
 * Download and source [git-prompt](https://raw.github.com/git/git/master/contrib/completion/git-prompt.sh) to add branch information to your bash prompt (optional)
 * Download and source [git-completion.bash](https://raw.github.com/git/git/master/contrib/completion/git-completion.bash) to enable tab completion of git commands (optional)
 
-## Early Users
+## Using Forks
 
-If you would like to try out a new feature developed by a colleague, they may ask you to try a branch named something like `alice/cool-feature`.
-After cloning the repository or running `git fetch`, you can try their branch by running `git checkout alice/cool-feature`.
-If Alice adds additional features to her branch, you can obtain them by running `git pull`.
+All development should be done on a github fork of the main E3SM repo.  A github fork is just a git clone managed within github.  Make a fork of the main E3SM repo and then make a local clone of your fork on your development platform.  You can then make branches and push commits to your fork.  When you are done, issue a pull request from your fork back to the main E3SM repo.
+
+### Keeping your fork in sync
+
+The master branch of your fork should always be a copy of the master branch in E3SM.  Github should provide a button for this but they don't.  You have to use the terminal to keep it up to date.
+
+### Adding other users to your fork.
+
+Often you would like a collaborator to be able to make commits to your feature branch on your fork.
+
+### Letting integrators make changes.
+
+When you make a PR, the integrator may have to make changes.  You can do that from within the PR selecting "Allow Edits from Maintainers".  See  https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/allowing-changes-to-a-pull-request-branch-created-from-a-fork
+
 
 ## Developers
 
