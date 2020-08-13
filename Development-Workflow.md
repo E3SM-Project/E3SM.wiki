@@ -29,9 +29,9 @@ The master branch of your fork should always be a copy of the master branch in E
 
 Often you would like a collaborator to be able to make commits to your feature branch on your fork.  Your fork is a repo you own and you can collaborators just like any other repo.  See https://docs.github.com/en/github/setting-up-and-managing-your-github-user-account/inviting-collaborators-to-a-personal-repository
 
-### Letting integrators make changes.
+### Letting integrators make changes to your PR
 
-When you make a PR, the integrator may have to make changes.  You can do that from within the PR selecting "Allow Edits from Maintainers".  See  https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/allowing-changes-to-a-pull-request-branch-created-from-a-fork
+When you make a PR from your fork, the integrator may have to make changes.  You don't have to make them a collaborator on your fork.  Instead do that from within the PR by selecting "Allow Edits from Maintainers".  See  https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/allowing-changes-to-a-pull-request-branch-created-from-a-fork
 
 
 ## Developers
