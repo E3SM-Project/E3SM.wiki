@@ -27,7 +27,7 @@ The master branch of your fork should always be a copy of the master branch in E
 
 ### Adding other users to your fork.
 
-Often you would like a collaborator to be able to make commits to your feature branch on your fork.  Your fork is a repo you own and you can add collaborators with write permission just like any other repo you own independent of the permissions on the main E3SM repo.  See https://docs.github.com/en/github/setting-up-and-managing-your-github-user-account/inviting-collaborators-to-a-personal-repository.
+Often you would like a collaborator to be able to make commits to your feature branch on your fork.  Your fork is a repo you own and you can add collaborators with write permission just like any other repo you own independent of the permissions on the main E3SM repo.  Your fork does not inherit the read/write collaborators of the main repo.  See https://docs.github.com/en/github/setting-up-and-managing-your-github-user-account/inviting-collaborators-to-a-personal-repository.
 
 Note:  since E3SM is a public repo, you can not make a fork private.
 
