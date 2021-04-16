@@ -21,7 +21,7 @@ Steps for integration into samxx and PAM:
     * Really helps us with thermodynamics being done correctly
 
 * PAM can integrate P3 in true standalone with no E3SM-facing interface
-  * **Isaac** will own P3-facing interface for PAM
+  * **Isaac and Matt** will own P3-facing interface for PAM
 
 * Create unit tests for interfacing SCREAM packs with YAKL Arrays for CRM code
   * **Matt and Isaac** will own with Kyle's help, the creation of unit tests to interface with SPACKs 
