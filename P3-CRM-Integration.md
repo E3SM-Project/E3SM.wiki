@@ -1,3 +1,5 @@
+# PLAN
+
 Steps for integration into samxx and PAM:
 * Identify why ice_fall is performed before micro_proc in sam (Kyle will talk to Mikhial O.)
   * Walter is reaching out to Marat and Peter Bl. about this
@@ -45,3 +47,5 @@ Steps for integration into samxx and PAM:
 * Might have inconsistency in current interface where number concentration can have non-zero tendency while mass is zero
   * {Mass , number} --> particle size for sedimentation according to some distribution
   * We're going to ignore this for now, but will look at it later (Kyle and Walter)
+
+# Miscellaneous notes
