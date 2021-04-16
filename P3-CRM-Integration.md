@@ -29,10 +29,17 @@ Steps for integration into samxx and PAM:
       * BUT! Let's ignore this for now.
 
 * SAM will require both CRM-facing and E3SM-facing interfaces at the same time
+  * **Walter** will own E3SM-facing samxx interface for P3 stuff for MMF forcing
+  * **Xingqiu and Kyle** will own P3-facing interface for SAM++
+  * Example in Marat's Fortran SAM already with Fortran P3
+    * We could potentially just GPU-port to YAKL the Fortran interface code...
+    * Really helps us with thermodynamics being done correctly
 
 * PAM can integrate P3 in true standalone with no E3SM-facing interface.
+  * **Isaac** will own P3-facing interface for PAM
 
 * Create a CRM-facing interface layer on top of P3 source code to transform to / from SCREAM "pack" data structures
+  * **Matt** will own with Kyle's help, the creation of unit tests to interface with SPACKs 
   * This will differ between SAM and PAM with potential common files as well.
 
 * Might have inconsistency in current interface where number concentration can have non-zero tendency while mass is zero
