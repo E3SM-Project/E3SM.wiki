@@ -39,13 +39,9 @@ Steps for integration into samxx and PAM:
   * **Isaac** will own P3-facing interface for PAM
 
 * Create a CRM-facing interface layer on top of P3 source code to transform to / from SCREAM "pack" data structures
-  * **Matt** will own with Kyle's help, the creation of unit tests to interface with SPACKs 
+  * **Matt and Isaac** will own with Kyle's help, the creation of unit tests to interface with SPACKs 
   * This will differ between SAM and PAM with potential common files as well.
 
 * Might have inconsistency in current interface where number concentration can have non-zero tendency while mass is zero
   * {Mass , number} --> particle size for sedimentation according to some distribution
-
-* Testing the interface for P3
-  * We only need to test the interface, not P3, and Matt will create unit tests for P3 --> YAKL data structures
-  * Might need a few more unit tests, but it does not, in general, require realistic input / output data for P3
-
+  * We're going to ignore this for now, but will look at it later (Kyle and Walter)
