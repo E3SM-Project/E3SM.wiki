@@ -1,3 +1,7 @@
+# Contents
+* [Plan](#plan)
+* [Miscellaneous Notes](#miscellaneous-notes)
+
 # Plan
 
 Steps for integration into samxx and PAM:
