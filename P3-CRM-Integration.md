@@ -1,4 +1,4 @@
-# PLAN
+# Plan
 
 Steps for integration into samxx and PAM:
 * Identify why ice_fall is performed before micro_proc in sam (Kyle will talk to Mikhial O.)
