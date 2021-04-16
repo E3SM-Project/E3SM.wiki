@@ -4,7 +4,7 @@
 
 People working on this: **Kyle P., Walter H., Xingqiu Y., Isaac L., Matt N.**
 
-<a href="" target="_blank">P3 code location</a>
+P3 code location: https://github.com/E3SM-Project/scream/tree/master/components/scream/src/physics/p3
 
 # Plan
 
