@@ -2,6 +2,8 @@
 * [Plan](#plan)
 * [Miscellaneous Notes](#miscellaneous-notes)
 
+People working on this: **Kyle P., Walter H., Xingqiu Y., Isaac L., Matt N.**
+
 # Plan
 
 Steps for integration into samxx and PAM:
