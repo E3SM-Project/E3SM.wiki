@@ -17,10 +17,11 @@ Steps for integration into samxx and PAM:
   * Keep Peter Caldwell and Jim Foucar, Jeff Johnson (EKAT expert among other things), and Rob Jacob in the loop for this
     * The main problem with this is multiple copies of YAKL and Kokkos, etc.
     * We would probably have to use our own CMake rather than SCREAM's. Not sure how hard that would be.
-  * **Include the entire SCREAM as a submodule in externals**
+  * It would be nice to include scream as a submodule, but...
     * This automatically brings in EKAT and other stuff
     * Already has SHOC, and Peter C will want to do this eventually anyway
-    * **PROBLEM**: The scream repo has other major components in it already, and there does not appear to be a standalone scream repo.
+    * The scream repo has other major components in it already, and *there does not appear to be a standalone scream or P3 repo*.
+  * For now, we just need to copy files manually and create our own standalone repo, maybe.
 
 * SAM will require both CRM-facing and E3SM-facing interfaces at the same time
   * **Walter** will own E3SM-facing samxx interface for P3 stuff for MMF forcing
