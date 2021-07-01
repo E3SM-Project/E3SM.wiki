@@ -5,13 +5,13 @@ Here, we work with files in `E3SM/components/eam/cime_config` and `E3SM/componen
 To add samxx to CIME and the CAM configure, we added the following to `cime_config/config_componenet.xml` in the `<entry id="CAM_CONFIG_OPTS">` and `<values modifier='additive'>` sections:
 
 ```xml
-<value compset="_EAM%MMFXX"             >-crm samxx</value>
+<value compset="_EAM%MMFXX">-crm samxx</value>
 ```
 
 Then, in `cime_config/config_componenet.xml`, we added the following in the `<description>` section:
 
 ```xml
-<desc compset="_EAM%MMFXX"    >E3SM-MMF (C++) with 64x1km CRM, RRTMGP radiation, 1-mom micro, prescribed aerosol</desc>
+<desc compset="_EAM%MMFXX">E3SM-MMF (C++) with 64x1km CRM, RRTMGP radiation, 1-mom micro, prescribed aerosol</desc>
 ```
 
 These tell CIME what to add to the CAM configure line based on having `MMFXX` in the compset string. Next, we define alises and compset strings in `cime_config/config_compsets.xml` with the following:
@@ -31,7 +31,7 @@ These tell CIME what to add to the CAM configure line based on having `MMFXX` in
 </compset>
 ```
 
-Finally, we work in the `E3SM/components/eam/bld/configure` script to specify what the samxx parameter passed to the configure script does to the CPP definitions and the source directories automatically `GLOB`'d into the EAM CMake scripts. First, we add a definition for the `crm` xml value and its valid parameters in `E3SM/components/eam/bld/config_files/definition.xml`:
+Finally, we work in the `E3SM/components/eam/bld/configure` script to specify what the samxx parameter passed to the configure script does to the CPP definitions and the source directories automatically `GLOB`'d into the EAM CMake scripts. First, we add a definition for the `crm` XML value and its valid parameters in `E3SM/components/eam/bld/config_files/definition.xml`:
 
 ```xml
 <entry id="crm" valid_values="sam,samomp,samxx" value="sam">
@@ -112,7 +112,7 @@ endif()
 ```
 
 ## Creating USE_SAMXX and USE_YAKL CMake variables
-Go to `E3SM/components/cmake/common_setup.cmake`, and add new variables there. Use existing code to get the feel for where to test for adding a given variable. CAM often hooks into CIME through the `${CAM_CONFIG_OPTS}` variable that comes from the CAM configure command. USE_YAKL and USE_SAMXX are created with the code below in `cmake/build_model.cmake`
+Go to `E3SM/components/cmake/common_setup.cmake`, and add new variables there. Use existing code to get the feel for where to test for adding a given variable. CAM often hooks into CIME through the `${CAM_CONFIG_OPTS}` variable that comes from the CAM configure command. `USE_YAKL` and `USE_SAMXX` are created with the code below in `cmake/build_model.cmake`
 
 ```cmake
 # Look for -crm samxx in the CAM_CONFIG_OPTS CIME variable
@@ -180,7 +180,7 @@ We then add the YAKL and SAMXX builds into the `cmake/build_model.cmake` file in
   endif()
 ```
 
-From here, each component (YAKL and SAMXX) can fend for itself with its own `CMakeLists.txt`, which will build a library. Finally, we link the library into the eam component's library with the following code near the end of `cmake/build_model.cmake`:
+From here, each component (YAKL and SAMXX) can fend for itself with its own `CMakeLists.txt`, which will build a library. Finally, we link the library into the EAM component's library with the following code near the end of `cmake/build_model.cmake`:
 
 ```cmake
     if (COMP_NAME STREQUAL "eam")
