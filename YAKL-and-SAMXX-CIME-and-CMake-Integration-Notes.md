@@ -1,16 +1,16 @@
 The E3SM CMake files are located in `E3SM/components` and `E3SM/components/cmake`. 
 
-## Adding the USE_CUDA CMake variable
-This variable needs to be visible at the highest level `CMakeLists.txt`, so it has to be specified through CIME using the `Macros.cmake` file in `E3SM/cime_config/machines/config_compilers.xml`.
+## Adding the `USE_CUDA` and `CUDA_FLAGS` CMake variables
+The `USE_CUDA` variable needs to be visible at the highest level `CMakeLists.txt`, so it has to be specified through CIME using the `Macros.cmake` file in `E3SM/cime_config/machines/config_compilers.xml`. Similarly, the `CUDA_FLAGS` variable is compiler dependent and therefore will have to come from the same source through the same route into CMake.
 
-To make this variable available to add to that file, however, it had to first be added to the XML schema in `cime/config/xml_schemas/config_compilers_v2.xsd`. It was added in the `<xs:group name="compilerVars">` group as a choice as follows:
+To make these variables available to add to that file, however, they had to first be added to the XML schema in `cime/config/xml_schemas/config_compilers_v2.xsd`. It was added in the `<xs:group name="compilerVars">` group as a "choice" as follows:
 
 ```xml
       <xs:element name="CUDA_FLAGS" type="flagsVar"/>
       <xs:element name="USE_CUDA" type="upperBoolean"/>
 ```
 
-Then they are added to appropriate machine, compiler configurations in `config_compilers.xml` as:
+Then they are added to appropriate machine, compiler configurations in `config_compilers.xml`. An example is below for Summit with GNU + CUDA:
 
 ```xml
   <CUDA_FLAGS>
@@ -19,7 +19,27 @@ Then they are added to appropriate machine, compiler configurations in `config_c
   <USE_CUDA>TRUE</USE_CUDA>
 ```
 
-Finally, when CMake starts its top-level `CMakeLists.txt` for E3SM, it sees these things set in the local `Macros.cmake` files in the case build directory.
+Now, when CMake starts its top-level `CMakeLists.txt` for E3SM, it sees these things set in the local `Macros.cmake`. This still isn't quite enough, though because the main `CMakeLists.txt` only looks at the `Macros.cmake` file in a local setting inside a CMake function called `set_compilers_e3sm`. To make it visible to the overall project, you have to set it in parent scope inside that scope as follows:
+
+```CMake
+  # USE_CUDA is set through Macros.cmake / config_compilers.xml
+  # If it exists, then set parent's scope to true; otherwise to false
+  if (USE_CUDA)
+    set(USE_CUDA TRUE PARENT_SCOPE)
+  else()
+    set(USE_CUDA FALSE PARENT_SCOPE)
+  endif()
+```
+
+Finally, we use this at the top level to turn on the CUDA language. CMake doesn't like doing this at a lower scope, so it needs to be done at the beginning of the project declaration:
+
+```CMake
+project(E3SM C CXX Fortran)
+
+if(USE_CUDA)
+  enable_language(CUDA)
+endif()
+```
 
 ## Creating USE_SAMXX and USE_YAKL CMake variables
 Go to `E3SM/components/cmake/common_setup.cmake`, and add new variables there. Use existing code to get the feel for where to test for adding a given variable. CAM often hooks into CIME through the `${CAM_CONFIG_OPTS}` variable that comes from the CAM configure command. USE_YAKL and USE_SAMXX are created with the code below in `cmake/build_model.cmake`
@@ -48,14 +68,13 @@ We then add the YAKL and SAMXX builds into the `cmake/build_model.cmake` file in
     # If YAKL is needed, then set YAKL CMake vars
     if (USE_YAKL)
       # YAKL_ARCH can be CUDA, HIP, SYCL, OPENMP45, or empty
+      # USE_CUDA is set through Macros.cmake / config_compilers.xml
       if (USE_CUDA)
         set(YAKL_ARCH "CUDA")
         # CUDA_FLAGS is set through Macros.cmake / config_compilers.xml
-        # We can't have duplicate flags with nvcc, so we only specify CPPDEFS,
-        # and the rest is up to CUDAFLAGS
-        set(YAKL_CUDA_FLAGS "${CPPDEFS}")
+        set(YAKL_CUDA_FLAGS "${CPPDEFS} ${CUDA_FLAGS}")
       else()
-        # For normal C++ compilers duplicate flags are fine, the last ones win typically
+        # For CPU C++ compilers duplicate flags are fine, the last ones win typically
         set(YAKL_CXX_FLAGS "${CPPDEFS} ${CXXFLAGS}")
         set(YAKL_ARCH "")
       endif()
@@ -67,8 +86,8 @@ We then add the YAKL and SAMXX builds into the `cmake/build_model.cmake` file in
       set(YAKL_BIN  ${CMAKE_CURRENT_BINARY_DIR}/yakl)
       # Build the YAKL static library
       add_subdirectory(${YAKL_HOME} ${YAKL_BIN})
-      # Add both YAKL source and YAKL binary directories to the include paths
-      include_directories(${YAKL_HOME} ${YAKL_BIN})
+      # Add the YAKL bin directory, mainly due to a Fortran module if it's needed
+      include_directories(${YAKL_BIN})
     endif()
 
     # if samxx is needed, build samxx as a static library
