@@ -1,3 +1,10 @@
+# CIME and CAM configure integration
+
+asdf
+
+
+# CMake Integration
+
 The E3SM CMake files are located in `E3SM/components` and `E3SM/components/cmake`. 
 
 ## Adding the `USE_CUDA` and `CUDA_FLAGS` CMake variables
