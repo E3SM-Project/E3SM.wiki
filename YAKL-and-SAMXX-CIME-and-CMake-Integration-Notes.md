@@ -1,9 +1,72 @@
-# CIME and CAM configure integration
+# Adding SAMXX to CIME and CAM configure integration
 
-asdf
+Here, we work with files in `E3SM/components/eam/cime_config` and `E3SM/components/eam/bld`.
 
+To add samxx to CIME and the CAM configure, we added the following to `cime_config/config_componenet.xml` in the `<entry id="CAM_CONFIG_OPTS">` and `<values modifier='additive'>` sections:
 
-# CMake Integration
+```xml
+      <value compset="_EAM%MMFXX"             >-crm samxx</value>
+```
+
+Then, in `cime_config/config_componenet.xml`, we added the following in the `<description>` section:
+
+```xml
+    <desc compset="_EAM%MMFXX"    >E3SM-MMF (C++) with 64x1km CRM, RRTMGP radiation, 1-mom micro, prescribed aerosol</desc>
+```
+
+These tell CIME what to add to the CAM configure line based on having `MMFXX` in the compset string. Next, we define alises and compset strings in `cime_config/config_compsets.xml` with the following:
+
+```xml
+  <compset>
+    <alias>F-MMFXX-AQP1</alias>
+    <lname>2000_EAM%MMFXX-AQUA_SLND_SICE_DOCN%AQP1_SROF_SGLC_SWAV</lname>
+  </compset>
+  <compset>
+    <alias>F-MMFXX-RCEMIP</alias>
+    <lname>2000_EAM%MMFXX-RCE_SLND_SICE_DOCN%AQPCONST_SROF_SGLC_SWAV</lname>
+  </compset>
+  <compset>
+    <alias>F-MMFXX</alias>
+    <lname>2000_EAM%MMFXX_ELM%SP_CICE%PRES_DOCN%DOM_SROF_SGLC_SWAV</lname>
+  </compset>
+```
+
+Finally, we work in the `E3SM/components/eam/bld/configure` script to specify what the samxx parameter passed to the configure script does to the CPP definitions and the source directories automatically `GLOB`'d into the EAM CMake scripts. First, we add a definition for the `crm` xml value and its valid parameters in `E3SM/components/eam/bld/config_files/definition.xml`:
+
+```xml
+<entry id="crm" valid_values="sam,samomp,samxx" value="sam">
+MMF CRM model
+</entry>
+```
+
+Next, we add documentation to the CAM configure command: `-crm <model>       CRM model [sam | samomp | samxx]`. We then pass a CPP definition if `-crm samxx` is passed to the configure command with:
+
+```perl
+if (defined $opts{'use_MMF'}) {
+  ...
+  if    ($crm eq 'sam') {
+      $cfg_cppdefs .= " -DMMF_SAM "
+  } elsif ($crm eq 'samomp') {
+      $cfg_cppdefs .= " -DMMF_SAMOMP"
+  } elsif ($crm eq 'samxx') {
+      $cfg_cppdefs .= " -DMMF_SAMXX "
+  }    
+  ...
+}
+```
+
+Typically there are source directories to add to the CAM CMake `GLOB` commands to search for source files, but since samxx does it's own custom CMake build, this is skipped, i.e.:
+
+```perl
+        } elsif ($crm eq 'samxx') {
+          #####################################################
+          ## -crm samxx will add_subdirectory in CMake rather
+          ##            than GLOBing.
+          #####################################################
+        }
+```
+
+# SAMXX and YAKL CMake Integration
 
 The E3SM CMake files are located in `E3SM/components` and `E3SM/components/cmake`. 
 
