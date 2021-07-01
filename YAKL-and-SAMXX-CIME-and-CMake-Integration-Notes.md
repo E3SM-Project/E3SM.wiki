@@ -42,8 +42,64 @@ if (${USE_YAKL})
 endif()
 ```
 
-We then add the YAKL and SAMXX builds into the CMake file for "eam" with the following code:
+We then add the YAKL and SAMXX builds into the `cmake/build_model.cmake` file inside `if (COMP_NAME STREQUAL "eam")` with the following code:
 
 ```cmake
+    # If YAKL is needed, then set YAKL CMake vars
+    if (USE_YAKL)
+      # YAKL_ARCH can be CUDA, HIP, SYCL, OPENMP45, or empty
+      if (USE_CUDA)
+        set(YAKL_ARCH "CUDA")
+        # CUDA_FLAGS is set through Macros.cmake / config_compilers.xml
+        # We can't have duplicate flags with nvcc, so we only specify CPPDEFS,
+        # and the rest is up to CUDAFLAGS
+        set(YAKL_CUDA_FLAGS "${CPPDEFS}")
+      else()
+        # For normal C++ compilers duplicate flags are fine, the last ones win typically
+        set(YAKL_CXX_FLAGS "${CPPDEFS} ${CXXFLAGS}")
+        set(YAKL_ARCH "")
+      endif()
+      message(STATUS "Building YAKL")
+      # Build YAKL as a static library
+      # YAKL_HOME is YAKL's source directlry
+      set(YAKL_HOME ${CMAKE_CURRENT_SOURCE_DIR}/../../../externals/YAKL)
+      # YAKL_BIN is where we're placing the YAKL library
+      set(YAKL_BIN  ${CMAKE_CURRENT_BINARY_DIR}/yakl)
+      # Build the YAKL static library
+      add_subdirectory(${YAKL_HOME} ${YAKL_BIN})
+      # Add both YAKL source and YAKL binary directories to the include paths
+      include_directories(${YAKL_HOME} ${YAKL_BIN})
+    endif()
+
+    # if samxx is needed, build samxx as a static library
+    if (USE_SAMXX)
+      message(STATUS "Building SAMXX")
+      # SAMXX_HOME is where the samxx source code lives
+      set(SAMXX_HOME ${CMAKE_CURRENT_SOURCE_DIR}/../../eam/src/physics/crm/samxx)
+      # SAMXX_BIN is where the samxx library will live
+      set(SAMXX_BIN  ${CMAKE_CURRENT_BINARY_DIR}/samxx)
+      # Build the static samxx library
+      add_subdirectory(${SAMXX_HOME} ${SAMXX_BIN})
+      # Add samxx F90 files to the main E3SM build
+      set(SOURCES ${SOURCES} cmake/atm/../../eam/src/physics/crm/samxx/cpp_interface_mod.F90
+                             cmake/atm/../../eam/src/physics/crm/samxx/params.F90
+                             cmake/atm/../../eam/src/physics/crm/crm_ecpp_output_module.F90 )
+    endif()
 ```
+
+From here, each component (YAKL and SAMXX) can fend for itself with its own CMakeLists.txt, which will build a library. Finally, we link the library into the eam component's library with the following code near the end of `cmake/build_model.cmake`:
+
+```cmake
+    if (COMP_NAME STREQUAL "eam")
+      if (USE_YAKL)
+        target_link_libraries(${TARGET_NAME} PRIVATE yakl)
+      endif()
+      if (USE_SAMXX)
+        target_link_libraries(${TARGET_NAME} PRIVATE samxx)
+      endif()
+    endif()
+```
+
+
+
 
