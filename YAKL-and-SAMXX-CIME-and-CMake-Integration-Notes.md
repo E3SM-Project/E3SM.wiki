@@ -5,30 +5,30 @@ Here, we work with files in `E3SM/components/eam/cime_config` and `E3SM/componen
 To add samxx to CIME and the CAM configure, we added the following to `cime_config/config_componenet.xml` in the `<entry id="CAM_CONFIG_OPTS">` and `<values modifier='additive'>` sections:
 
 ```xml
-      <value compset="_EAM%MMFXX"             >-crm samxx</value>
+<value compset="_EAM%MMFXX"             >-crm samxx</value>
 ```
 
 Then, in `cime_config/config_componenet.xml`, we added the following in the `<description>` section:
 
 ```xml
-    <desc compset="_EAM%MMFXX"    >E3SM-MMF (C++) with 64x1km CRM, RRTMGP radiation, 1-mom micro, prescribed aerosol</desc>
+<desc compset="_EAM%MMFXX"    >E3SM-MMF (C++) with 64x1km CRM, RRTMGP radiation, 1-mom micro, prescribed aerosol</desc>
 ```
 
 These tell CIME what to add to the CAM configure line based on having `MMFXX` in the compset string. Next, we define alises and compset strings in `cime_config/config_compsets.xml` with the following:
 
 ```xml
-  <compset>
-    <alias>F-MMFXX-AQP1</alias>
-    <lname>2000_EAM%MMFXX-AQUA_SLND_SICE_DOCN%AQP1_SROF_SGLC_SWAV</lname>
-  </compset>
-  <compset>
-    <alias>F-MMFXX-RCEMIP</alias>
-    <lname>2000_EAM%MMFXX-RCE_SLND_SICE_DOCN%AQPCONST_SROF_SGLC_SWAV</lname>
-  </compset>
-  <compset>
-    <alias>F-MMFXX</alias>
-    <lname>2000_EAM%MMFXX_ELM%SP_CICE%PRES_DOCN%DOM_SROF_SGLC_SWAV</lname>
-  </compset>
+<compset>
+  <alias>F-MMFXX-AQP1</alias>
+  <lname>2000_EAM%MMFXX-AQUA_SLND_SICE_DOCN%AQP1_SROF_SGLC_SWAV</lname>
+</compset>
+<compset>
+  <alias>F-MMFXX-RCEMIP</alias>
+  <lname>2000_EAM%MMFXX-RCE_SLND_SICE_DOCN%AQPCONST_SROF_SGLC_SWAV</lname>
+</compset>
+<compset>
+  <alias>F-MMFXX</alias>
+  <lname>2000_EAM%MMFXX_ELM%SP_CICE%PRES_DOCN%DOM_SROF_SGLC_SWAV</lname>
+</compset>
 ```
 
 Finally, we work in the `E3SM/components/eam/bld/configure` script to specify what the samxx parameter passed to the configure script does to the CPP definitions and the source directories automatically `GLOB`'d into the EAM CMake scripts. First, we add a definition for the `crm` xml value and its valid parameters in `E3SM/components/eam/bld/config_files/definition.xml`:
@@ -58,12 +58,12 @@ if (defined $opts{'use_MMF'}) {
 Typically there are source directories to add to the CAM CMake `GLOB` commands to search for source files, but since samxx does it's own custom CMake build, this is skipped, i.e.:
 
 ```perl
-        } elsif ($crm eq 'samxx') {
-          #####################################################
-          ## -crm samxx will add_subdirectory in CMake rather
-          ##            than GLOBing.
-          #####################################################
-        }
+  } elsif ($crm eq 'samxx') {
+    #####################################################
+    ## -crm samxx will add_subdirectory in CMake rather
+    ##            than GLOBing.
+    #####################################################
+  }
 ```
 
 # SAMXX and YAKL CMake Integration
@@ -76,8 +76,8 @@ The `USE_CUDA` variable needs to be visible at the highest level `CMakeLists.txt
 To make these variables available to add to that file, however, they had to first be added to the XML schema in `cime/config/xml_schemas/config_compilers_v2.xsd`. It was added in the `<xs:group name="compilerVars">` group as a "choice" as follows:
 
 ```xml
-      <xs:element name="CUDA_FLAGS" type="flagsVar"/>
-      <xs:element name="USE_CUDA" type="upperBoolean"/>
+  <xs:element name="CUDA_FLAGS" type="flagsVar"/>
+  <xs:element name="USE_CUDA" type="upperBoolean"/>
 ```
 
 Then they are added to appropriate machine, compiler configurations in `config_compilers.xml`. An example is below for Summit with GNU + CUDA:
@@ -135,6 +135,8 @@ endif()
 We then add the YAKL and SAMXX builds into the `cmake/build_model.cmake` file inside `if (COMP_NAME STREQUAL "eam")` with the following code:
 
 ```cmake
+  if (COMP_NAME STREQUAL "eam")
+    ...
     # If YAKL is needed, then set YAKL CMake vars
     if (USE_YAKL)
       # YAKL_ARCH can be CUDA, HIP, SYCL, OPENMP45, or empty
@@ -174,9 +176,11 @@ We then add the YAKL and SAMXX builds into the `cmake/build_model.cmake` file in
                              cmake/atm/../../eam/src/physics/crm/samxx/params.F90
                              cmake/atm/../../eam/src/physics/crm/crm_ecpp_output_module.F90 )
     endif()
+
+  endif()
 ```
 
-From here, each component (YAKL and SAMXX) can fend for itself with its own CMakeLists.txt, which will build a library. Finally, we link the library into the eam component's library with the following code near the end of `cmake/build_model.cmake`:
+From here, each component (YAKL and SAMXX) can fend for itself with its own `CMakeLists.txt`, which will build a library. Finally, we link the library into the eam component's library with the following code near the end of `cmake/build_model.cmake`:
 
 ```cmake
     if (COMP_NAME STREQUAL "eam")
@@ -189,6 +193,38 @@ From here, each component (YAKL and SAMXX) can fend for itself with its own CMak
     endif()
 ```
 
+The samxx CMake subdirectory has the following `CMakeLists.txt`:
 
+```cmake
+###############################################################################
+## This assumes you have already run add_subdirectory(${YAKL_HOME} ${YAKL_BIN})
+## It also assumes you've enabled CXX and C as languages (and CUDA if used)
+###############################################################################
 
+file(GLOB F90_SRC   cpp_interface_mod.F90 fft.F90 params.F90 fftpack5.F90 fftpack5_1d.F90)
+file(GLOB CXX_SRC   *.cpp)
+file(GLOB SAMXX_SRC ${CXX_SRC} ${F90_SRC})
+
+# samxx will be a static library
+add_library(samxx STATIC ${SAMXX_SRC})
+if ("${YAKL_ARCH}" STREQUAL "CUDA")
+  # samxx will be CUDA-linked with device symbols resolved at library creation
+  set_target_properties(samxx PROPERTIES LINKER_LANGUAGE CUDA CUDA_SEPARABLE_COMPILATION OFF CUDA_RESOLVE_DEVICE_SYMBOLS ON)
+endif()
+# samxx needs to link with the yakl library
+target_link_libraries(samxx yakl)
+target_compile_features(samxx PUBLIC cxx_std_14)
+
+# Set fortran compiler flags
+set_source_files_properties(${F90_SRC} PROPERTIES COMPILE_FLAGS "${CPPDEFS} ${FFLAGS}")
+
+# Set YAKL compiler flags
+include(${YAKL_HOME}/process_cxx_source_files.cmake)
+# Have to quote the list of files in order to pass it into a macro
+process_cxx_source_files("${CXX_SRC}")
+message(STATUS "YAKL Flags: ${YAKL_COMPILER_FLAGS}")
+
+# Include YAKL source and library directories
+include_directories(${YAKL_BIN})
+```
 
