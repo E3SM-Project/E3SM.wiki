@@ -1,5 +1,7 @@
 Welcome to the E3SM GitHub repo wiki.
 
-We don't actually use this and instead direct all internal content to our Confluence instance: https://acme-climate.atlassian.net/wiki
+For documentation on E3SM, see our Confluence site:
+https://acme-climate.atlassian.net/wiki/spaces/DOC/overview
 
-Public content is on our website http://e3sm.org
+See also our main public site:
+https://e3sm.org.
