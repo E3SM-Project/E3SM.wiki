@@ -1,5 +1,7 @@
 # E3SM Development Workflow
 
+For complete documentation, see https://acme-climate.atlassian.net/wiki/spaces/DOC/pages/1868455/Development+Getting+Started+Guide.  The below is a brief summary.
+
 E3SM development workflow uses Git with topic branches and pull requests.
 If you are coming from Subversion, the most important differences are:
 
