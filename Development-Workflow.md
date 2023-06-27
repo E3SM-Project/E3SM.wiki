@@ -26,7 +26,7 @@ All development should be done on a github fork of the main E3SM repo.  A github
 
 ### Keeping your fork in sync
 
-The master branch of your fork should always be a copy of the master branch in E3SM.  Github should provide a button for this but they don't.  You have to use the terminal to keep it up to date.
+The master branch of your fork should always be a copy of the master branch in E3SM.  Github provides a button for this.
 
 ### Adding other users to your fork.
 
