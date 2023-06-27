@@ -1,4 +1,5 @@
 # E3SM Development Workflow
+(originally written by Jed Brown.  Modified by Rob Jacob)
 
 For complete documentation, see https://acme-climate.atlassian.net/wiki/spaces/DOC/pages/1868455/Development+Getting+Started+Guide.  The below is a brief summary.
 
